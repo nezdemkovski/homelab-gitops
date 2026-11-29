@@ -19,7 +19,7 @@ spec:
     size: 5Gi
   backup:
     barmanObjectStore:
-      serverName: amela-postgres-pg18
+      serverName: amela-postgres-pg19
       destinationPath: "s3://cnpg-backups/amela-postgres"
       endpointURL: "http://10.77.77.190:9000"
       s3Credentials:
