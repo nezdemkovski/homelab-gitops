@@ -19,7 +19,7 @@ spec:
     size: 5Gi
   backup:
     barmanObjectStore:
-      serverName: n8n-postgres-cnpg-pg18
+      serverName: n8n-postgres-cnpg-pg19
       destinationPath: "s3://cnpg-backups/n8n-postgres-cnpg"
       endpointURL: "http://10.77.77.190:9000"
       s3Credentials:
