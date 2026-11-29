@@ -58,6 +58,8 @@ spec:
               value: {{ .Values.env.workspaceReaperCooldownDays | quote }}
             - name: PAPERCLIP_WORKSPACE_COMPACTION_ENABLED
               value: {{ .Values.env.workspaceCompactionEnabled | quote }}
+            - name: PAPERCLIP_SKILL_PACKAGE_STORAGE_ENABLED
+              value: {{ .Values.env.skillPackageStorageEnabled | quote }}
             - name: PAPERCLIP_DEPLOYMENT_MODE
               value: {{ .Values.env.deploymentMode | quote }}
             - name: PAPERCLIP_DEPLOYMENT_EXPOSURE

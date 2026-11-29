@@ -14,6 +14,8 @@ env:
   # Preserve the previous release's workspace retention behavior.
   workspaceReaperCooldownDays: "7"
   workspaceCompactionEnabled: "false"
+  # Preserve database-backed skill packages during the release upgrade.
+  skillPackageStorageEnabled: "false"
   config: /paperclip/instances/default/config.json
   deploymentMode: authenticated
   deploymentExposure: private
