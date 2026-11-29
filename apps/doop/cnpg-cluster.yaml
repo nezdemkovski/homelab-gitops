@@ -26,7 +26,7 @@ spec:
     size: 5Gi
   backup:
     barmanObjectStore:
-      serverName: doop-postgres-pg18
+      serverName: doop-postgres-pg19
       destinationPath: "s3://cnpg-backups/doop-postgres"
       endpointURL: "http://10.77.77.190:9000"
       s3Credentials:
