@@ -35,6 +35,7 @@ postgres:
     enabled: true
     suspend: false
     destinationPath: s3://cnpg-backups/paperclip-postgres
+    serverName: paperclip-postgres-pg19
     endpointURL: http://10.77.77.190:9000
     secretName: cnpg-backup-s3
     onepasswordItem: synology-rustfs
