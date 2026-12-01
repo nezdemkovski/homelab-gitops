@@ -58,6 +58,14 @@ spec:
         - podSelector:
             matchLabels:
               app.kubernetes.io/name: made-and-paid
+              app.kubernetes.io/component: gobl
+      ports:
+        - port: 3050
+          protocol: TCP
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: made-and-paid
               app.kubernetes.io/component: storage
       ports:
         - port: 9000

@@ -21,7 +21,11 @@ spec:
     allowSignup: true
     image:
       repository: ghcr.io/nezdemkovski/made-and-paid
-      tag: 0.1.0-build.7.1@sha256:0166d339d23d9e5a88fbc8c614a3449f22f567e0691a4e60d787f3bac730998e
+      tag: 0.1.0-build.11.1@sha256:e2b32d3fa6ffb036a360bf8f0d051c700e0d180f02af40e9ca9724fcdb3fa66d
+    gobl:
+      image:
+        repository: ghcr.io/nezdemkovski/made-and-paid-gobl
+        tag: 0.1.0-build.11.1@sha256:3a4e109cbd262619517bab77cb6dbbc1d0013df9e9242ad9639fb36c74f108e7
     imagePullSecrets:
       - name: made-and-paid-ghcr
     rustfs:
