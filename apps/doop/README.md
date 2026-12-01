@@ -6,8 +6,8 @@ and Recreate updates: rooms and upload tickets live in memory.
 
 ## Release
 
-Unmodified upstream v0.14.0, source commit
-`f1c36719e1599a7e960badbc600e7ab27c69542e` (AGPL-3.0).
+Unmodified upstream v0.16.0, source commit
+`fa4168de36c9b7b57f3eac0388ca33d4ffa248a6` (AGPL-3.0).
 The manual `Build Doop` workflow builds the upstream Dockerfile, including
 Chromium, and publishes `ghcr.io/nezdemkovski/doop`. The deployment pins the image
 by version and digest. To update, review upstream changes/migrations, change the

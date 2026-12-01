@@ -21,7 +21,7 @@ spec:
         - name: doop-registry
       containers:
         - name: doop
-          image: ghcr.io/nezdemkovski/doop:0.14.0@sha256:472dd5ec770f946800a30e71b3aab85fd40577b252efdff974e71c63ac77636e
+          image: ghcr.io/nezdemkovski/doop:0.16.0@sha256:6fcebd95efcf42637b395dc0aaaadbaa51593dbffcd9e5b200ab511c832da51e
           ports:
             - name: http
               containerPort: 4400
