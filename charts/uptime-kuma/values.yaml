@@ -2,7 +2,7 @@ replicaCount: 1
 
 image:
   repository: louislam/uptime-kuma
-  tag: "2.5.12"
+  tag: "2.5.13"
   pullPolicy: IfNotPresent
 
 service:
