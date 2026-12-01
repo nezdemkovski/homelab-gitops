@@ -1,0 +1,28 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: made-and-paid
+  namespace: made-and-paid
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: made-and-paid
+  interval: 1h
+  releaseName: made-and-paid
+  targetNamespace: made-and-paid
+  install:
+    strategy:
+      name: RetryOnFailure
+  upgrade:
+    strategy:
+      name: RetryOnFailure
+  values:
+    appUrl: https://made-and-paid.nezdemkovski.cloud
+    image:
+      repository: ghcr.io/nezdemkovski/made-and-paid
+      tag: 0.1.0-build.2.1@sha256:6c400289be8e9342947c1bf5cfc63443b929213d8ac4a0f145db4ecd1b96821f
+    imagePullSecrets:
+      - name: made-and-paid-ghcr
+    rustfs:
+      persistence:
+        storageClass: local-path

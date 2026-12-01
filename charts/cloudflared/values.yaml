@@ -61,6 +61,8 @@ tunnel:
       service: http://thataway-api.thataway.svc.cluster.local:80
     - hostname: doop.nezdemkovski.cloud
       service: http://doop.doop.svc.cluster.local:4400
+    - hostname: made-and-paid.nezdemkovski.cloud
+      service: http://made-and-paid.made-and-paid.svc.cluster.local:80
     - service: http_status:404
 
 credentials:

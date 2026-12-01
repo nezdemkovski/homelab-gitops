@@ -1,0 +1,43 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: made-and-paid-postgres
+  namespace: made-and-paid
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
+spec:
+  instances: 1
+  imageName: ghcr.io/cloudnative-pg/postgresql:19.0-system-trixie
+  bootstrap:
+    initdb:
+      database: made_and_paid
+      owner: made_and_paid
+      secret:
+        name: made-and-paid-postgres-owner
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: "1"
+      memory: 768Mi
+  storage:
+    storageClass: local-path
+    size: 5Gi
+  backup:
+    barmanObjectStore:
+      serverName: made-and-paid-postgres-pg19
+      destinationPath: "s3://cnpg-backups/made-and-paid-postgres"
+      endpointURL: "http://10.77.77.190:9000"
+      s3Credentials:
+        accessKeyId:
+          name: cnpg-backup-s3
+          key: ACCESS_KEY_ID
+        secretAccessKey:
+          name: cnpg-backup-s3
+          key: ACCESS_SECRET_KEY
+      wal:
+        compression: gzip
+      data:
+        compression: gzip
+    retentionPolicy: "30d"

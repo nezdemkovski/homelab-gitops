@@ -1,0 +1,16 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: made-and-paid
+  namespace: made-and-paid
+spec:
+  interval: 1h
+  layerSelector:
+    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
+    operation: copy
+  provider: generic
+  ref:
+    tag: 0.1.0-build.2.1
+  secretRef:
+    name: made-and-paid-ghcr
+  url: oci://ghcr.io/nezdemkovski/charts/made-and-paid
