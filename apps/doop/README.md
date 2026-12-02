@@ -6,14 +6,34 @@ and Recreate updates: rooms and upload tickets live in memory.
 
 ## Release
 
-Unmodified upstream v0.16.0, source commit
-`fa4168de36c9b7b57f3eac0388ca33d4ffa248a6` (AGPL-3.0).
-The manual `Build Doop` workflow builds the upstream Dockerfile, including
-Chromium, and publishes `ghcr.io/nezdemkovski/doop`. The deployment pins the image
-by version and digest. To update, review upstream changes/migrations, change the
-source SHA and version in the workflow, run it, and pin its output digest here.
-Do not roll back across incompatible database migrations without restoring a
-compatible backup. Startup applies upstream Drizzle migrations automatically.
+Flux installs the [community Helm chart](https://github.com/nezdemkovski/doop-kubernetes)
+at the exact version in [helm-release.yaml](helm-release.yaml). The chart pins the
+Doop image by digest. Review upstream migrations and released-client compatibility
+for the exact new image before changing the chart version. Startup runs Drizzle
+migrations. An incompatible schema change requires a compatible database backup
+for rollback.
+
+### One-time ownership handoff
+
+Before merging the transition, verify a recent completed PostgreSQL backup and
+schedule a short maintenance window when no Doop jobs are active. Mark the live
+Deployment and Service to survive Kustomize inventory pruning:
+
+```bash
+kubectl --context admin@homelab -n doop annotate deployment/doop service/doop \
+  kustomize.toolkit.fluxcd.io/prune=disabled --overwrite
+```
+
+Confirm both annotations before merging. Helm adopts the existing names and
+Deployment selector. The rollout uses Recreate and the tunnel continues to use
+`doop.doop.svc.cluster.local:4400`. After merging, verify the HelmRelease is
+Ready, the app pod uses the expected digest, and the Service retained its ClusterIP.
+Check the public sign-in endpoint, an existing asset, and a frame render.
+
+If the Helm release has to be removed during rollback, suspend the Doop
+Kustomization, remove the HelmRelease and wait for uninstall, revert the
+transition, then resume Flux. Uninstall can briefly remove the Service. PostgreSQL,
+its backups, RustFS, and the runtime Secret are managed separately from Helm.
 
 ## Data and secrets
 
@@ -32,8 +52,6 @@ Runtime credentials are ExternalSecrets backed by the Homelab vault:
 - `doop`: database credentials, signing secret, admin email, registration domain.
 - `synology-rustfs`: shared S3 credentials for assets and backups.
 - `auth`: existing Resend SMTP key and verified sender.
-- `amela`: existing shared read-only GHCR credential; publication uses the
-  workflow's temporary GITHUB_TOKEN, with no persistent write token.
 
 Registration is limited to `nezdemkovski.com`, with mandatory email verification.
 The verified configured admin gains the admin role. Create the account through
