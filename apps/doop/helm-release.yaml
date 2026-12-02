@@ -1,0 +1,105 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: doop
+  namespace: doop
+spec:
+  interval: 1h
+  timeout: 10m
+  releaseName: doop
+  storageNamespace: doop
+  targetNamespace: doop
+  chart:
+    spec:
+      chart: doop
+      version: "0.1.0"
+      sourceRef:
+        kind: HelmRepository
+        name: doop
+  install:
+    serverSideApply: false
+    strategy:
+      name: RetryOnFailure
+      retryInterval: 1m
+  upgrade:
+    strategy:
+      name: RetryOnFailure
+      retryInterval: 1m
+  uninstall:
+    deletionPropagation: foreground
+  postRenderers:
+    - kustomize:
+        patches:
+          # Preserve the existing immutable Deployment selector during adoption.
+          - target:
+              kind: Deployment
+              name: doop
+            patch: |
+              - op: replace
+                path: /spec/selector/matchLabels
+                value:
+                  app.kubernetes.io/name: doop
+              # Explicit nulls clear fields that client-side Helm adoption would retain.
+              - op: add
+                path: /spec/template/spec/imagePullSecrets
+                value: null
+              - op: add
+                path: /spec/template/spec/containers/0/envFrom
+                value: null
+          # Keep the existing Service selecting the old pod until Recreate stops it.
+          - target:
+              kind: Service
+              name: doop
+            patch: |
+              - op: replace
+                path: /spec/selector
+                value:
+                  app.kubernetes.io/name: doop
+  values:
+    doop:
+      publicURL: https://doop.nezdemkovski.cloud
+      existingSecret: doop-env
+      extraEnv:
+        - name: TRUSTED_ORIGINS
+          value: https://doop.nezdemkovski.cloud
+        - name: ADMIN_EMAILS
+          valueFrom:
+            secretKeyRef:
+              name: doop-env
+              key: ADMIN_EMAILS
+        - name: SIGNUP_EMAIL_DOMAINS
+          valueFrom:
+            secretKeyRef:
+              name: doop-env
+              key: SIGNUP_EMAIL_DOMAINS
+        - name: SMTP_HOST
+          value: smtp.resend.com
+        - name: SMTP_PORT
+          value: "587"
+        - name: SMTP_USER
+          value: resend
+        - name: SMTP_PASS
+          valueFrom:
+            secretKeyRef:
+              name: doop-env
+              key: SMTP_PASS
+        - name: EMAIL_FROM
+          valueFrom:
+            secretKeyRef:
+              name: doop-env
+              key: EMAIL_FROM
+        - name: REQUIRE_EMAIL_VERIFICATION
+          value: "true"
+    database:
+      mode: external
+    storage:
+      type: s3
+      s3:
+        bucket: doop-assets
+        endpoint: http://10.77.77.190:9000
+        region: us-east-1
+        existingSecret: doop-env
+    resources:
+      limits:
+        cpu: "2"

@@ -7,7 +7,6 @@ resources:
   - cnpg-cluster.yaml
   - cnpg-scheduled-backup.yaml
   - external-secret.yaml
-  - registry-secret.yaml
   - network-policy.yaml
-  - deployment.yaml
-  - service.yaml
+  - helm-repository.yaml
+  - helm-release.yaml
