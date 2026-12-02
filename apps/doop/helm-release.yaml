@@ -26,6 +26,8 @@ spec:
     strategy:
       name: RetryOnFailure
       retryInterval: 1m
+  uninstall:
+    deletionPropagation: foreground
   postRenderers:
     - kustomize:
         patches:
@@ -38,6 +40,13 @@ spec:
                 path: /spec/selector/matchLabels
                 value:
                   app.kubernetes.io/name: doop
+              # Explicit nulls clear fields that client-side Helm adoption would retain.
+              - op: add
+                path: /spec/template/spec/imagePullSecrets
+                value: null
+              - op: add
+                path: /spec/template/spec/containers/0/envFrom
+                value: null
           # Keep the existing Service selecting the old pod until Recreate stops it.
           - target:
               kind: Service
@@ -84,7 +93,6 @@ spec:
           value: "true"
     database:
       mode: external
-      existingSecret: doop-env
     storage:
       type: s3
       s3:

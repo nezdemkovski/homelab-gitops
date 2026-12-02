@@ -30,10 +30,11 @@ Deployment selector. The rollout uses Recreate and the tunnel continues to use
 Ready, the app pod uses the expected digest, and the Service retained its ClusterIP.
 Check the public sign-in endpoint, an existing asset, and a frame render.
 
-If the Helm release has to be removed during rollback, suspend the Doop
-Kustomization, remove the HelmRelease and wait for uninstall, revert the
-transition, then resume Flux. Uninstall can briefly remove the Service. PostgreSQL,
-its backups, RustFS, and the runtime Secret are managed separately from Helm.
+For rollback, suspend the Doop Kustomization and revert the transition in Git.
+Remove the HelmRelease and wait for it and the Doop pod to exit. Confirm that the
+Flux GitRepository has fetched the revert before resuming the Kustomization.
+Uninstall can briefly remove the Service. PostgreSQL, its backups, RustFS, and the
+runtime Secret are managed separately from Helm.
 
 ## Data and secrets
 
