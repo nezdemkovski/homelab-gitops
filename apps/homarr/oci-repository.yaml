@@ -11,5 +11,5 @@ spec:
     operation: copy
   provider: generic
   ref:
-    tag: 8.45.0
+    tag: 8.46.0
   url: oci://ghcr.io/homarr-labs/charts/homarr
