@@ -14,6 +14,6 @@ spec:
     fullnameOverride: playdamnit-api
     image:
       repository: ghcr.io/nezdemkovski/playdamnit-api
-      tag: 0.1.80@sha256:3d6b67ab8e8bbc6c8b1dc423d03ae98666b47887a3dd46d995b587742551a309
+      tag: 0.1.81@sha256:4d9dce85cab17359e7fb41a9348d4cb37a48feca4c4bc4a6d730690ca152c40d
     imagePullSecrets:
     - name: playdamnit-ghcr
