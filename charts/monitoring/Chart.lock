@@ -7,6 +7,6 @@ dependencies:
   version: 14.7.1
 - name: grafana-mcp
   repository: https://grafana-community.github.io/helm-charts
-  version: 0.38.0
-digest: sha256:86fad69db9950a3735d051b548bdbf9b57978c0780f2eaa9dbb690ac7763b7e3
-generated: "2026-12-04T18:02:11.55072062Z"
+  version: 0.41.0
+digest: sha256:20cd4b9a8d5e6afc740fb6594d5fb88f09bf7daac66648743323b65bc28589d0
+generated: "2026-12-05T01:02:02.153521952Z"
