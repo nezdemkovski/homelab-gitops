@@ -45,6 +45,7 @@ spec:
       mailFromAddress: no-reply@nezdemkovski.cloud
       extra:
         SESSION_SECURE_COOKIE: "true"
+        TRUSTED_PROXIES: "10.244.0.0/24"
     rustfs:
       persistence:
         storageClass: local-path
