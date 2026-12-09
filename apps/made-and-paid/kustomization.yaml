@@ -6,6 +6,7 @@ resources:
   - cnpg-owner-secret.yaml
   - cnpg-backup-secret.yaml
   - cnpg-cluster.yaml
+  - cnpg-database.yaml
   - cnpg-scheduled-backup.yaml
   - external-secret.yaml
   - ghcr-pull-secret.yaml

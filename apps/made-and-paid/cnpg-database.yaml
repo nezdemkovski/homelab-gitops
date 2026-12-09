@@ -1,0 +1,13 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: made-and-paid-laravel
+  namespace: made-and-paid
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
+spec:
+  name: made_and_paid_laravel
+  owner: made_and_paid
+  cluster:
+    name: made-and-paid-postgres
+  databaseReclaimPolicy: retain
