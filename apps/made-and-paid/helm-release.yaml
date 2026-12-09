@@ -16,9 +16,26 @@ spec:
   upgrade:
     strategy:
       name: RetryOnFailure
+  # The published chart has a fixed scheduler replica count.
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: Deployment
+              name: made-and-paid-scheduler
+            patch: |
+              - op: replace
+                path: /spec/replicas
+                value: 0
   values:
     appUrl: https://made-and-paid.nezdemkovski.cloud
     allowSignup: false
+    web:
+      replicaCount: 0
+    worker:
+      replicaCount: 0
+    migrations:
+      enabled: false
     image:
       repository: ghcr.io/nezdemkovski/made-and-paid
       tag: 0.2.0-build.14.1@sha256:4aa688f4cca1d04f348d415c7cc901622e5945741ceaeb3501357b11f1068b69
