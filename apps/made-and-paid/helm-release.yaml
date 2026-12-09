@@ -21,13 +21,12 @@ spec:
     allowSignup: false
     image:
       repository: ghcr.io/nezdemkovski/made-and-paid
-      tag: 0.2.0-build.13.1@sha256:1815be1c44de0d9f1ead8de2e0e834a6bdc65c13497d1f36f633e17cdde5e94c
+      tag: 0.2.0-build.14.1@sha256:4aa688f4cca1d04f348d415c7cc901622e5945741ceaeb3501357b11f1068b69
     imagePullSecrets:
       - name: made-and-paid-ghcr
     config:
       mailFromAddress: no-reply@nezdemkovski.cloud
       extra:
-        TRUSTED_PROXIES: "10.244.0.0/16"
         SESSION_SECURE_COOKIE: "true"
     rustfs:
       persistence:
