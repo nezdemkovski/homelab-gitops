@@ -26,6 +26,9 @@ spec:
       - name: made-and-paid-ghcr
     config:
       mailFromAddress: no-reply@nezdemkovski.cloud
+      extra:
+        TRUSTED_PROXIES: "10.244.0.0/16"
+        SESSION_SECURE_COOKIE: "true"
     rustfs:
       persistence:
         storageClass: local-path
