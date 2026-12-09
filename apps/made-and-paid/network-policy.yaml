@@ -27,7 +27,7 @@ spec:
             matchLabels:
               app.kubernetes.io/name: cloudflared
       ports:
-        - port: 3031
+        - port: 8000
   egress:
     - to:
         - namespaceSelector:
@@ -54,14 +54,6 @@ spec:
               app.kubernetes.io/component: pdf
       ports:
         - port: 3000
-    - to:
-        - podSelector:
-            matchLabels:
-              app.kubernetes.io/name: made-and-paid
-              app.kubernetes.io/component: gobl
-      ports:
-        - port: 3050
-          protocol: TCP
     - to:
         - podSelector:
             matchLabels:
@@ -143,4 +135,4 @@ spec:
               app.kubernetes.io/name: made-and-paid
               app.kubernetes.io/component: app
       ports:
-        - port: 3031
+        - port: 8000
