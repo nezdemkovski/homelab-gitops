@@ -11,6 +11,7 @@ spec:
   interval: 1h0m0s
   releaseName: playdamnit-web
   values:
+    replicaCount: 0
     fullnameOverride: playdamnit-web
     image:
       repository: ghcr.io/nezdemkovski/playdamnit-web

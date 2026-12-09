@@ -11,6 +11,7 @@ spec:
   interval: 1h0m0s
   releaseName: playdamnit-librarian
   values:
+    replicaCount: 0
     fullnameOverride: playdamnit-librarian
     image:
       repository: ghcr.io/nezdemkovski/playdamnit-librarian
