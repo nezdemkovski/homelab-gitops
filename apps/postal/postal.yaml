@@ -69,8 +69,14 @@ spec:
               value: http
             - name: POSTAL_SMTP_HOSTNAME
               value: postal.postal.svc.cluster.local
+            - name: POSTAL_USE_LOCAL_NS_FOR_DOMAIN_VERIFICATION
+              value: "true"
             - name: DNS_HELO_HOSTNAME
               value: ip-78-44-147-154.bb.vodafone.cz
+            - name: DNS_SPF_INCLUDE
+              value: spf.email.nezdemkovski.cloud
+            - name: DNS_RETURN_PATH_DOMAIN
+              value: rp.email.nezdemkovski.cloud
             - name: WEB_SERVER_DEFAULT_BIND_ADDRESS
               value: 0.0.0.0
             - name: SMTP_SERVER_DEFAULT_PORT
