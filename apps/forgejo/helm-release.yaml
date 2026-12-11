@@ -58,7 +58,7 @@ spec:
       registry: code.forgejo.org
       repository: forgejo/forgejo
       rootless: true
-      tag: 17.0.2
+      tag: 17.0.3
     ingress:
       enabled: false
     persistence:
