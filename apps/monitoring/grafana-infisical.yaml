@@ -1,0 +1,38 @@
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: grafana-infisical-auth
+  namespace: monitoring
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: onepassword
+  target:
+    creationPolicy: Owner
+  data:
+    - secretKey: accessToken
+      remoteRef:
+        key: grafana
+        property: INFISICAL_ESO_TOKEN
+---
+apiVersion: external-secrets.io/v1
+kind: SecretStore
+metadata:
+  name: grafana-infisical
+  namespace: monitoring
+spec:
+  provider:
+    infisical:
+      hostAPI: http://infisical.infisical.svc.cluster.local:8080
+      auth:
+        tokenAuthCredentials:
+          accessToken:
+            name: grafana-infisical-auth
+            key: accessToken
+      secretsScope:
+        projectSlug: homelab
+        environmentSlug: prod
+        secretsPath: /grafana
+        recursive: false
+        expandSecretReferences: false

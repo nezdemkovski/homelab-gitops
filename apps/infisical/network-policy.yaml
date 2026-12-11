@@ -49,6 +49,12 @@ spec:
           podSelector:
             matchLabels:
               app.kubernetes.io/name: cloudflared
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: external-secrets
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: external-secrets
       ports:
         - port: 8080
   egress:
