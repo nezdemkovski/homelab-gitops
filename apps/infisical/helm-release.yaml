@@ -60,9 +60,9 @@ spec:
       resources:
         requests:
           cpu: 350m
-          memory: 512Mi
-        limits:
           memory: 1Gi
+        limits:
+          memory: 2560Mi
     ingress:
       enabled: false
       nginx:
