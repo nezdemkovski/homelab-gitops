@@ -1,7 +1,3 @@
-onepassword:
-  mcpItem: grafana
-  plausibleItem: plausible
-
 kube-prometheus-stack:
   nameOverride: prometheus
   fullnameOverride: prometheus

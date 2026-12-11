@@ -20,10 +20,12 @@ Grafana also provisions a read-only `Plausible ClickHouse` datasource and a
 shaped for quick AI inspection through Grafana MCP: traffic, events, top pages,
 referrers, countries, devices, UTM campaigns, and recent activity.
 
-Grafana MCP caller authentication uses `Homelab/grafana/MCP_SERVER_TOKEN`,
-separate from the Grafana service-account `token` field. External Secrets creates
-`monitoring/grafana-mcp-server-token`; the chart does not generate its own caller
-credential. Preserve this value when reorganizing secrets.
+External Secrets syncs the Grafana ClickHouse reader password, the Grafana MCP
+caller token, and the Grafana service-account token from Infisical's
+`homelab/prod:/grafana` folder. The caller token is stored in
+`monitoring/grafana-mcp-server-token` and the service-account token is stored in
+`monitoring/grafana-mcp-token`. The Infisical store credential and rollback
+copies of the three Grafana credentials are in 1Password.
 
 Codex and Cursor can share the local stdio bridge:
 
