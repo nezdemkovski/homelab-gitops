@@ -12,6 +12,34 @@ Playdamnit's token uses `infisical/PLAYDAMNIT_ESO_TOKEN`, which keeps its
 existing note and attachment intact. Infisical startup credentials, shared
 credentials and off-node backups remain independent of Infisical.
 
+## Infisical Kubernetes Auth
+
+The application SecretStores currently use the folder-scoped tokens described
+above. When the Homelab license is active, check the organization's entitlements
+for custom roles, folder permissions and Gateway before changing the stores.
+Scope machine identities to read the required folders in `homelab/prod`.
+The built-in project Viewer role would grant the identity access across the
+project, so keep the existing folder-scoped tokens until the intended permissions
+can be verified.
+
+ESO runs as `system:serviceaccount:external-secrets:external-secrets`. With
+Kubernetes Auth, ESO uses the short-lived ServiceAccount JWT projected and
+rotated by Kubernetes. Record the SecretStore identity references, Kubernetes
+RBAC and network policy in Git for Flux to apply. Record the identity's name,
+allowed ServiceAccount and folder permissions here when configured. Infisical
+stores the identity and its permissions in its PostgreSQL database.
+
+In Infisical `v0.167.23`, direct TokenReview against the private Kubernetes API
+requires the instance-wide `ALLOW_INTERNAL_IP_CONNECTIONS` setting and cluster
+permission for the reviewer to create `tokenreviews`. Before using direct
+TokenReview, check whether the license supports validation through an Infisical
+Gateway with a dedicated reviewer. Keep the 1Password-backed Infisical startup
+Secrets in place so Infisical can start before ESO syncs application secrets.
+
+After enabling Kubernetes Auth, verify a fresh sync for Grafana and a real
+Grafana MCP query before switching the other stores. Retain the existing
+folder-scoped tokens through the cutover so the SecretStores can be rolled back.
+
 ## Vault layout
 
 The `Homelab` vault has one active Secure Note per service, without tags.
