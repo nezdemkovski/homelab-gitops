@@ -5,6 +5,13 @@ cluster-wide `onepassword` store. The bootstrap Secrets named
 `op-credentials` and `onepassword-connect-token` are intentionally not stored
 in Git and must remain in the `external-secrets` namespace.
 
+Application SecretStores read from `homelab/prod:/<service>` in Infisical.
+Each store uses a folder-scoped, read-only token supplied through 1Password.
+Store the token under `INFISICAL_ESO_TOKEN` in the service's note.
+Playdamnit's token uses `infisical/PLAYDAMNIT_ESO_TOKEN`, which keeps its
+existing note and attachment intact. Infisical startup credentials, shared
+credentials and off-node backups remain independent of Infisical.
+
 ## Vault layout
 
 The `Homelab` vault has one active Secure Note per service, without tags.

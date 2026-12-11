@@ -22,6 +22,39 @@ spec:
     strategy:
       name: RetryOnFailure
       retryInterval: 5m
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: ExternalSecret
+              name: auth-env
+            patch: |
+              - op: replace
+                path: /spec/secretStoreRef
+                value: {kind: SecretStore, name: infisical}
+              - op: replace
+                path: /spec/data
+                value:
+                  - secretKey: BETTER_AUTH_SECRET
+                    remoteRef: {"key": "BETTER_AUTH_SECRET"}
+                  - secretKey: SECRET_ENCRYPTION_KEY
+                    remoteRef: {"key": "SECRET_ENCRYPTION_KEY"}
+                  - secretKey: AUTH_STORAGE_ACCESS_KEY_ID
+                    remoteRef: {"key": "AUTH_STORAGE_ACCESS_KEY_ID"}
+                  - secretKey: AUTH_STORAGE_SECRET_ACCESS_KEY
+                    remoteRef: {"key": "AUTH_STORAGE_SECRET_ACCESS_KEY"}
+          - target:
+              kind: ExternalSecret
+              name: auth-redis
+            patch: |
+              - op: replace
+                path: /spec/secretStoreRef
+                value: {kind: SecretStore, name: infisical}
+              - op: replace
+                path: /spec/data
+                value:
+                  - secretKey: password
+                    remoteRef: {"key": "REDIS_PASSWORD"}
   values:
     admin:
       image:

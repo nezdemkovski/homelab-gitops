@@ -113,9 +113,11 @@ CI credentials (`RENOVATE_APP_CLIENT_ID`, `RENOVATE_APP_PRIVATE_KEY`, `GHCR_TOKE
 
 ## Secrets
 
-Runtime secrets live in the `Homelab` 1Password vault and reach ESO through
-1Password Connect and the `onepassword` ClusterSecretStore. Keep one Secure Note
-per service, without tags; follow the [vault field conventions](infrastructure/onepassword-store/README.md).
+ESO reads application secrets from per-service folders in Infisical's
+`homelab/prod` environment through namespace-scoped SecretStores. Keep Infisical
+bootstrap, recovery, shared credentials, and ESO store credentials in the
+`Homelab` 1Password vault independently of Infisical. Follow the
+[vault field conventions](infrastructure/onepassword-store/README.md).
 Commit only ExternalSecret references, never generated Secrets, credentials,
 client configs or tokens. Config recovery attachments are not runtime secrets.
 
