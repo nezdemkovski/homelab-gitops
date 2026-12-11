@@ -114,8 +114,17 @@ spec:
           image: ghcr.io/postalserver/postal
           args: [postal, smtp-server]
           env: *postal-env
+          envFrom:
+            - configMapRef:
+                name: postal-smtp-env
           securityContext: *postal-security
-          volumeMounts: *postal-mounts
+          volumeMounts:
+            - name: signing-key
+              mountPath: /run/postal
+              readOnly: true
+            - name: smtp-tls
+              mountPath: /run/postal-smtp
+              readOnly: true
           ports:
             - name: smtp
               containerPort: 2525
@@ -144,3 +153,7 @@ spec:
             items:
               - key: signing.key
                 path: signing.key
+        - name: smtp-tls
+          secret:
+            secretName: postal-smtp-tls
+            defaultMode: 0440

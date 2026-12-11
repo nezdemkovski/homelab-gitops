@@ -13,6 +13,11 @@ configMapGenerator:
   - name: postal-mariadb-init
     files:
       - grants.sql
+  - name: postal-smtp-env
+    literals:
+      - SMTP_SERVER_TLS_ENABLED=true
+      - SMTP_SERVER_TLS_CERTIFICATE_PATH=/run/postal-smtp/tls.crt
+      - SMTP_SERVER_TLS_PRIVATE_KEY_PATH=/run/postal-smtp/tls.key
 images:
   - name: ghcr.io/postalserver/postal
     newTag: "3.3.7"

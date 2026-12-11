@@ -48,6 +48,18 @@ spec:
           value: https://infisical.nezdemkovski.cloud
         - name: HTTPS_ENABLED
           value: "true"
+        - name: SMTP_HOST
+          value: postal.postal.svc.cluster.local
+        - name: SMTP_PORT
+          value: "2525"
+        - name: SMTP_USERNAME
+          value: nezdemkovski/homelab
+        - name: SMTP_FROM_ADDRESS
+          value: no-reply@email.nezdemkovski.cloud
+        - name: SMTP_FROM_NAME
+          value: Infisical
+        - name: SMTP_REQUIRE_TLS
+          value: "true"
       extraVolumes:
         - name: postgres-ca
           secret:

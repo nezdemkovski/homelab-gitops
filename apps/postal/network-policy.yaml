@@ -14,7 +14,20 @@ spec:
   podSelector:
     matchLabels:
       app.kubernetes.io/name: postal
-  policyTypes: [Egress]
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: infisical
+          podSelector:
+            matchLabels:
+              app: infisical-standalone
+              release: infisical
+              component: infisical
+      ports:
+        - port: 2525
+          protocol: TCP
   egress:
     - to:
         - podSelector:
