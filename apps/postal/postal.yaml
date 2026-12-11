@@ -62,11 +62,10 @@ spec:
                   key: rails-secret-key
             - name: POSTAL_SIGNING_KEY_PATH
               value: /run/postal/signing.key
-            # Access the application locally with kubectl port-forward.
             - name: POSTAL_WEB_HOSTNAME
-              value: localhost:15000
+              value: postal.nezdemkovski.cloud
             - name: POSTAL_WEB_PROTOCOL
-              value: http
+              value: https
             - name: POSTAL_SMTP_HOSTNAME
               value: postal.postal.svc.cluster.local
             - name: POSTAL_USE_LOCAL_NS_FOR_DOMAIN_VERIFICATION

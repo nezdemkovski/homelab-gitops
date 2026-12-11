@@ -65,6 +65,8 @@ tunnel:
       service: http://made-and-paid.made-and-paid.svc.cluster.local:80
     - hostname: infisical.nezdemkovski.cloud
       service: http://infisical.infisical.svc.cluster.local:8080
+    - hostname: postal.nezdemkovski.cloud
+      service: http://postal.postal.svc.cluster.local:5000
     - service: http_status:404
 
 credentials:
