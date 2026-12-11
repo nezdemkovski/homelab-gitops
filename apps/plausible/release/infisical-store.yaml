@@ -1,0 +1,38 @@
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: infisical-eso-auth
+  namespace: plausible
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: onepassword
+  target:
+    creationPolicy: Owner
+  data:
+    - secretKey: accessToken
+      remoteRef:
+        key: plausible
+        property: INFISICAL_ESO_TOKEN
+---
+apiVersion: external-secrets.io/v1
+kind: SecretStore
+metadata:
+  name: infisical
+  namespace: plausible
+spec:
+  provider:
+    infisical:
+      hostAPI: http://infisical.infisical.svc.cluster.local:8080
+      auth:
+        tokenAuthCredentials:
+          accessToken:
+            name: infisical-eso-auth
+            key: accessToken
+      secretsScope:
+        projectSlug: homelab
+        environmentSlug: prod
+        secretsPath: /plausible
+        recursive: false
+        expandSecretReferences: false
