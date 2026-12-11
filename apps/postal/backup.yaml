@@ -36,9 +36,20 @@ spec:
         spec:
           restartPolicy: Never
           automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            fsGroup: 1000
+            seccompProfile:
+              type: RuntimeDefault
           initContainers:
             - name: dump
               image: mariadb
+              securityContext: &backup-security
+                allowPrivilegeEscalation: false
+                capabilities:
+                  drop: [ALL]
               command: [bash, -euo, pipefail, -c]
               args:
                 - |
@@ -59,6 +70,7 @@ spec:
           containers:
             - name: upload
               image: amazon/aws-cli
+              securityContext: *backup-security
               command: [/bin/sh, -eu, -c]
               args:
                 - |
@@ -68,6 +80,8 @@ spec:
               env:
                 - name: AWS_DEFAULT_REGION
                   value: us-east-1
+                - name: HOME
+                  value: /tmp
               envFrom:
                 - secretRef:
                     name: postal-backup-s3
