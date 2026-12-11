@@ -10,7 +10,7 @@ spec:
   chart:
     spec:
       chart: infisical-standalone
-      version: "1.12.13"
+      version: "1.12.14"
       sourceRef:
         kind: HelmRepository
         name: infisical
@@ -39,7 +39,7 @@ spec:
       rolloutOnEveryRender: false
       image:
         repository: docker.io/infisical/infisical
-        tag: v0.167.23
+        tag: v0.167.25
       service:
         type: ClusterIP
       kubeSecretRef: infisical-secrets
