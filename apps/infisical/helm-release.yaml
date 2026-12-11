@@ -1,0 +1,73 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: infisical
+  namespace: infisical
+spec:
+  interval: 1h
+  timeout: 10m
+  releaseName: infisical
+  chart:
+    spec:
+      chart: infisical-standalone
+      version: "1.12.13"
+      sourceRef:
+        kind: HelmRepository
+        name: infisical
+  install:
+    strategy:
+      name: RetryOnFailure
+      retryInterval: 1m
+  upgrade:
+    strategy:
+      name: RetryOnFailure
+      retryInterval: 1m
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: Deployment
+              name: infisical
+            patch: |
+              - op: add
+                path: /spec/template/spec/automountServiceAccountToken
+                value: false
+  values:
+    infisical:
+      fullnameOverride: infisical
+      replicaCount: 1
+      rolloutOnEveryRender: false
+      image:
+        repository: docker.io/infisical/infisical
+        tag: v0.167.23
+      service:
+        type: ClusterIP
+      kubeSecretRef: infisical-secrets
+      extraEnv:
+        - name: SITE_URL
+          value: http://localhost:18080
+      extraVolumes:
+        - name: postgres-ca
+          secret:
+            secretName: infisical-postgres-ca
+            items:
+              - key: ca.crt
+                path: ca.crt
+      extraVolumeMounts:
+        - name: postgres-ca
+          mountPath: /etc/infisical/postgres
+          readOnly: true
+      resources:
+        requests:
+          cpu: 350m
+          memory: 512Mi
+        limits:
+          memory: 1Gi
+    ingress:
+      enabled: false
+      nginx:
+        enabled: false
+    postgresql:
+      enabled: false
+    redis:
+      enabled: false
