@@ -40,7 +40,17 @@ spec:
       app: infisical-standalone
       release: infisical
       component: infisical
-  policyTypes: [Egress]
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: cloudflared
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: cloudflared
+      ports:
+        - port: 8080
   egress:
     - to:
         - podSelector:
@@ -54,6 +64,29 @@ spec:
               app.kubernetes.io/name: infisical-redis
       ports:
         - port: 6379
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: infisical-tunnel-egress
+  namespace: cloudflared
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: cloudflared
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: infisical
+          podSelector:
+            matchLabels:
+              app: infisical-standalone
+              release: infisical
+              component: infisical
+      ports:
+        - port: 8080
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy

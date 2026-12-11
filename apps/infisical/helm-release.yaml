@@ -45,7 +45,9 @@ spec:
       kubeSecretRef: infisical-secrets
       extraEnv:
         - name: SITE_URL
-          value: http://localhost:18080
+          value: https://infisical.nezdemkovski.cloud
+        - name: HTTPS_ENABLED
+          value: "true"
       extraVolumes:
         - name: postgres-ca
           secret:
