@@ -1,0 +1,80 @@
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: postal-backup-s3
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: onepassword
+  data:
+    - secretKey: AWS_ACCESS_KEY_ID
+      remoteRef:
+        key: synology-rustfs
+        property: RUSTFS_ACCESS_KEY
+    - secretKey: AWS_SECRET_ACCESS_KEY
+      remoteRef:
+        key: synology-rustfs
+        property: RUSTFS_SECRET_KEY
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: postal-backup
+spec:
+  schedule: "25 2 * * *"
+  timeZone: Etc/UTC
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 1800
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/name: postal-backup
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          initContainers:
+            - name: dump
+              image: mariadb
+              command: [bash, -euo, pipefail, -c]
+              args:
+                - |
+                  databases=$(mariadb --host=postal-mariadb --user=postal --batch --skip-column-names -e 'SHOW DATABASES')
+                  mapfile -t postal_databases < <(grep -E '^postal(-server-[0-9]+)?$' <<< "$databases")
+                  test "${postal_databases[0]:-}" = postal
+                  mariadb-dump --host=postal-mariadb --user=postal --single-transaction --skip-lock-tables \
+                    --no-tablespaces --databases "${postal_databases[@]}" | gzip > /backup/postal.sql.gz
+              env:
+                - name: MYSQL_PWD
+                  valueFrom:
+                    secretKeyRef:
+                      name: postal-secrets
+                      key: password
+              volumeMounts:
+                - name: backup
+                  mountPath: /backup
+          containers:
+            - name: upload
+              image: amazon/aws-cli
+              command: [/bin/sh, -eu, -c]
+              args:
+                - |
+                  aws --endpoint-url http://10.77.77.190:9000 s3 cp \
+                    /backup/postal.sql.gz "s3://cnpg-backups/postal-mariadb/$(date -u +%Y-%m-%dT%H%M%SZ).sql.gz" \
+                    --only-show-errors
+              env:
+                - name: AWS_DEFAULT_REGION
+                  value: us-east-1
+              envFrom:
+                - secretRef:
+                    name: postal-backup-s3
+              volumeMounts:
+                - name: backup
+                  mountPath: /backup
+                  readOnly: true
+          volumes:
+            - name: backup
+              emptyDir: {}

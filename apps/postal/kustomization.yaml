@@ -1,0 +1,25 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: postal
+resources:
+  - namespace.yaml
+  - infisical-store.yaml
+  - external-secret.yaml
+  - mariadb.yaml
+  - backup.yaml
+  - postal.yaml
+  - network-policy.yaml
+configMapGenerator:
+  - name: postal-mariadb-init
+    files:
+      - grants.sql
+images:
+  - name: ghcr.io/postalserver/postal
+    newTag: "3.3.7"
+    digest: sha256:e54b4a7eb106ee15eda5664311c4b9415546d4196f5c4336d23a78d6ce57b819
+  - name: mariadb
+    newTag: "11.4.10"
+    digest: sha256:3b4dfcc32247eb07adbebec0793afae2a8eafa6860ec523ee56af4d3dec42f7f
+  - name: amazon/aws-cli
+    newTag: "2.34.0"
+    digest: sha256:97cc5f847898f54432492c128408c62e0df2153d9ad36573be8e5a03826123b0
