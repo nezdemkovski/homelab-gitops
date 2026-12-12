@@ -39,7 +39,7 @@ spec:
       rolloutOnEveryRender: false
       image:
         repository: docker.io/infisical/infisical
-        tag: v0.167.25
+        tag: v0.167.26
       service:
         type: ClusterIP
       kubeSecretRef: infisical-secrets
