@@ -48,51 +48,36 @@ copy, compare the values and check that no live consumer reads that field.
 
 ## Vault layout
 
-The `Homelab` vault has one active Secure Note per service, without tags.
-Keep application keys, database credentials and registry credentials in sections
-of that item rather than separate `*-postgres`, `*-redis` or `*-ghcr` items. Shared services retain
-their own item: for example, `synology-rustfs` owns backup storage credentials;
-consumers reference that item instead of copying the credentials.
+The `Homelab` vault holds five Secure Notes for bootstrapping and recovering
+Infisical.
 
-Use unique field labels within an item; External Secrets selects those labels.
-Application-specific API keys keep their existing descriptive names. Database
-and registry fields use these labels:
-
-| Section | Fields |
+| Note | Purpose |
 | --- | --- |
-| PostgreSQL | `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_URL` |
-| PostgreSQL access from a Mac | `DB_PORT_FORWARD`, `DB_LOCAL_URL` |
-| PostgreSQL read-only account | `DB_READER_USER`, `DB_READER_PASSWORD`, `DB_READER_URL` |
-| Redis | `REDIS_HOST`, `REDIS_PORT`, `REDIS_PASSWORD`, `REDIS_URL` |
-| ClickHouse | `CLICKHOUSE_HOST`, `CLICKHOUSE_PORT`, `CLICKHOUSE_DATABASE`, `CLICKHOUSE_USER`, `CLICKHOUSE_PASSWORD`, `CLICKHOUSE_URL` |
-| Container registry | `GHCR_USER`, `GHCR_TOKEN` |
+| `infisical` | Server credentials, PostgreSQL and Redis access, SMTP and the license |
+| `synology-rustfs` | Access to the off-node PostgreSQL backups for recovery |
+| `onepassword` | Credentials for accessing the bootstrap vault |
+| `kubernetes` | Kubernetes access and the kubeconfig recovery attachment |
+| `talos` | Talos access and the talosconfig recovery attachment |
 
-Passwords, tokens and connection strings containing credentials are concealed
-fields. URL-encode credentials in connection strings. `DB_URL` uses Kubernetes
-service DNS and is reachable from the cluster. From a Mac, run the item's
-`DB_PORT_FORWARD` command, then connect with `DB_LOCAL_URL` while the forwarding
-session is open. Commands use `kubectl --context admin@homelab` and the global
-`~/.kube/config`, without repository paths. PostgreSQL forwarding uses local port
-`15432`; stop the previous session before forwarding another service.
+Application runtime values live in `homelab/prod` in Infisical. Other credentials,
+attachments and operator notes remain in 1Password's `Private` vault.
 
-`amela` includes backend, frontend, PostgreSQL and registry fields. `auth`
-includes PostgreSQL and Redis. `nezdemos` includes API, WHOOP and database reader
-credentials. Grafana MCP tokens live under `/grafana` in Infisical. Database
-reader credentials belong to the database's service. Tunnel credentials live
-in `/cloudflared` and notification credentials live in `/flux` in Infisical.
-`onepassword` owns the
-ESO service-account credentials.
-Recovery attachments remain in the separate `kubernetes` and `talos` items.
+## Database connection strings
 
-FNPC, Nezdemos and NocoDB are not deployed in the current cluster. Their saved
-connection details are historical, marked by `DB_STATUS`, and must be verified
-before reuse. Old charts outside this repository may still default to retired
-item names; supply the canonical item and field labels before redeploying them.
+Look up connection strings for manual use in `homelab/maintenance:/<service>`
+in Infisical. The ESO identity reads from `prod`. The transferred fields keep
+their existing names, including `DB_URL`, `DB_LOCAL_URL`, `REDIS_URL` and
+`CLICKHOUSE_URL`.
 
-When reorganizing items, populate the destination first, update references in
-Git, reconcile Flux and force-refresh the affected ExternalSecrets. Verify Ready
-conditions and unchanged consumer Secret data before archiving source items.
-Keep archived items recoverable; do not permanently delete them as part of cleanup.
+`DB_URL` uses Kubernetes service DNS. From a Mac, use the service's saved
+`DB_PORT_FORWARD` command in 1Password when available, then connect with
+`DB_LOCAL_URL` from Infisical while forwarding is running. Use the
+`admin@homelab` context and the global `~/.kube/config` for forwarding.
+PostgreSQL forwarding uses local port `15432`. Stop the previous session
+before forwarding another service. Verify strings marked historical before reuse.
+
+When moving credentials, verify that the destination matches and that a recent
+off-node Infisical backup has completed before removing the old copy.
 
 ## Local client configuration
 
