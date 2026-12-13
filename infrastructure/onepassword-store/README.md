@@ -33,7 +33,8 @@ same Gateway before starting the replacement pod.
 
 Infisical startup credentials, the license, shared credentials and recovery
 stay in 1Password. This lets Infisical start before ESO syncs application
-secrets. The legacy folder tokens in 1Password are available for rollback.
+secrets. ESO authenticates to Infisical with the Kubernetes ServiceAccount
+token and does not read per-folder authentication tokens from 1Password.
 After a change, check a fresh ExternalSecret sync and the affected workload.
 
 ## Vault layout
