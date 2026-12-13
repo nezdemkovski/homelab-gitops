@@ -59,8 +59,10 @@ Infisical.
 | `kubernetes` | Kubernetes access and the kubeconfig recovery attachment |
 | `talos` | Talos access and the talosconfig recovery attachment |
 
-Application runtime values live in `homelab/prod` in Infisical. Other credentials,
-attachments and operator notes remain in 1Password's `Private` vault.
+Application runtime values live in `homelab/prod` in Infisical. The
+`Homelab Tokens` note in `Homelab` groups tokens for manual use. 1Password
+Connect has access to that vault. ESO references the bootstrap notes it needs.
+Other credentials, attachments and operator notes remain in the `Private` vault.
 
 ## Database connections
 
