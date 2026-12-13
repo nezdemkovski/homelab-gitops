@@ -62,22 +62,15 @@ Infisical.
 Application runtime values live in `homelab/prod` in Infisical. Other credentials,
 attachments and operator notes remain in 1Password's `Private` vault.
 
-## Database connection strings
+## Database connections
 
-Look up connection strings for manual use in `homelab/maintenance:/<service>`
-in Infisical. The ESO identity reads from `prod`. The transferred fields keep
-their existing names, including `DB_URL`, `DB_LOCAL_URL`, `REDIS_URL` and
-`CLICKHOUSE_URL`.
-
-`DB_URL` uses Kubernetes service DNS. From a Mac, use the service's saved
-`DB_PORT_FORWARD` command in 1Password when available, then connect with
-`DB_LOCAL_URL` from Infisical while forwarding is running. Use the
-`admin@homelab` context and the global `~/.kube/config` for forwarding.
-PostgreSQL forwarding uses local port `15432`. Stop the previous session
-before forwarding another service. Verify strings marked historical before reuse.
-
-When moving credentials, verify that the destination matches and that a recent
-off-node Infisical backup has completed before removing the old copy.
+Build connection strings from the service's current database credentials in
+`homelab/prod` and the database host, port and name for that service.
+Kubernetes clients use the Service DNS name. From a Mac, use
+`kubectl --context admin@homelab port-forward` or the service's saved
+`DB_PORT_FORWARD` command in 1Password when available. Use the forwarded
+local host and port when building a URL for that session. URL-encode
+credentials when placing them in a connection string.
 
 ## Local client configuration
 
