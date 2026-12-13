@@ -1,7 +1,7 @@
 # 1Password secret store
 
 External Secrets uses the in-cluster 1Password Connect service through the
-cluster-wide `onepassword` store. The bootstrap Secrets named
+`onepassword` store for Infisical bootstrap. The bootstrap Secrets named
 `op-credentials` and `onepassword-connect-token` are intentionally not stored
 in Git and must remain in the `external-secrets` namespace.
 
@@ -31,10 +31,17 @@ enrollment state on `infisical-gateway-data`. If that volume is lost, revoke
 the old enrollment in Infisical and generate a new single-use token for the
 same Gateway before starting the replacement pod.
 
-Infisical startup credentials, the license, shared credentials and recovery
-stay in 1Password. This lets Infisical start before ESO syncs application
-secrets. ESO authenticates to Infisical with the Kubernetes ServiceAccount
-token and does not read per-folder authentication tokens from 1Password.
+Infisical startup credentials, its license, and the credentials needed to
+recover its PostgreSQL backup stay in 1Password. ESO can read them before
+Infisical starts. Gateway and application secret sync use the in-cluster
+Infisical Service. Cloudflared and Flux notifications can obtain their
+credentials after Infisical starts. Use cluster access or a local port-forward
+to administer Infisical during recovery while the tunnel is down.
+
+The [shared stores](../infisical-shared-stores) expose the `/synology-rustfs`,
+`/ghcr` and `/resend` production folders to the namespaces that use them. The
+Infisical database backup keeps a separate dependency on the 1Password copy
+of the RustFS credentials so it can be restored before Infisical is available.
 After a change, check a fresh ExternalSecret sync and the affected workload.
 Keep migrated application values in Infisical. Before removing a 1Password
 copy, compare the values and check that no live consumer reads that field.
@@ -71,8 +78,9 @@ session is open. Commands use `kubectl --context admin@homelab` and the global
 `amela` includes backend, frontend, PostgreSQL and registry fields. `auth`
 includes PostgreSQL and Redis. `nezdemos` includes API, WHOOP and database reader
 credentials. Grafana MCP tokens live under `/grafana` in Infisical. Database
-reader credentials belong to the database's service. `cloudflared` owns tunnel
-credentials and `flux` owns notification credentials. `onepassword` owns the
+reader credentials belong to the database's service. Tunnel credentials live
+in `/cloudflared` and notification credentials live in `/flux` in Infisical.
+`onepassword` owns the
 ESO service-account credentials.
 Recovery attachments remain in the separate `kubernetes` and `talos` items.
 

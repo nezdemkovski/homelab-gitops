@@ -6,7 +6,7 @@ metadata:
   namespace: flux-system
 spec:
   dependsOn:
-    - name: infisical-gateway
+    - name: infisical-shared-stores
   interval: 10m0s
   path: ./apps/auth/infra
   prune: true

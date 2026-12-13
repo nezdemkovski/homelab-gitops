@@ -6,7 +6,7 @@ metadata:
   namespace: flux-system
 spec:
   dependsOn:
-  - name: onepassword-store
+  - name: infisical-gateway
   interval: 10m0s
   path: ./infrastructure/flux-notifications
   prune: true

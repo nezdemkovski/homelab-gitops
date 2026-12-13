@@ -74,11 +74,10 @@ credentials:
   externalSecret:
     refreshInterval: 1h
     secretStore:
-      kind: ClusterSecretStore
-      name: onepassword
+      kind: SecretStore
+      name: infisical
     remoteRef:
-      key: cloudflared
-      property: credentials.json
+      key: CLOUDFLARE_TUNNEL_CREDENTIALS
 
 livenessProbe:
   initialDelaySeconds: 10

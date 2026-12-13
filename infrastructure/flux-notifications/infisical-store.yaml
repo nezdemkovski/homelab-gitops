@@ -1,0 +1,20 @@
+apiVersion: external-secrets.io/v1
+kind: SecretStore
+metadata:
+  name: infisical
+  namespace: flux-system
+spec:
+  provider:
+    infisical:
+      hostAPI: http://infisical.infisical.svc.cluster.local:8080
+      auth:
+        kubernetesAuthCredentials:
+          identityId:
+            name: infisical-eso-identity
+            key: identityId
+      secretsScope:
+        projectSlug: homelab
+        environmentSlug: prod
+        secretsPath: /flux
+        recursive: false
+        expandSecretReferences: false

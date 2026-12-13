@@ -115,8 +115,9 @@ CI credentials (`RENOVATE_APP_CLIENT_ID`, `RENOVATE_APP_PRIVATE_KEY`, `GHCR_TOKE
 
 ESO reads application secrets from per-service folders in Infisical's
 `homelab/prod` environment through namespace-scoped SecretStores. ESO uses
-Kubernetes Auth with the in-cluster Infisical Gateway as token reviewer. Keep
-Infisical bootstrap, recovery and shared credentials in the `Homelab` 1Password
+Kubernetes Auth with the in-cluster Infisical Gateway as token reviewer. Shared
+runtime credentials use namespace-restricted Infisical ClusterSecretStores.
+Keep Infisical bootstrap and recovery credentials in the `Homelab` 1Password
 vault independently of Infisical. Follow the
 [vault field conventions](infrastructure/onepassword-store/README.md).
 Commit only ExternalSecret references, never generated Secrets, credentials,

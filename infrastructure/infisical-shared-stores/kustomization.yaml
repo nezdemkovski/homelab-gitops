@@ -1,0 +1,12 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - cluster-secret-stores.yaml
+secretGenerator:
+  # Public identity ID. ESO requires it via a Secret key selector.
+  - name: infisical-eso-identity
+    namespace: external-secrets
+    literals:
+      - identityId=34e88f4b-29ae-4bfe-970c-3b3e017c44f0
+    options:
+      disableNameSuffixHash: true

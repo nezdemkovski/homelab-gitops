@@ -5,3 +5,12 @@ resources:
   - provider.yaml
   - alert.yaml
   - chart-upgrades-alert.yaml
+  - infisical-store.yaml
+secretGenerator:
+  # Public identity ID. ESO requires it via a Secret key selector.
+  - name: infisical-eso-identity
+    namespace: flux-system
+    literals:
+      - identityId=34e88f4b-29ae-4bfe-970c-3b3e017c44f0
+    options:
+      disableNameSuffixHash: true

@@ -8,7 +8,7 @@ spec:
     - name: local-path-provisioner
     # ESO retries the Postal runtime secrets while Infisical starts. Infisical
     # checks Postal SMTP at startup, so avoid coupling their rollout revisions.
-    - name: onepassword-store
+    - name: external-secrets
   interval: 10m
   path: ./apps/postal
   prune: true
