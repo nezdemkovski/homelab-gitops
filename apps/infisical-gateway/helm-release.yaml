@@ -1,0 +1,42 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: infisical-gateway
+  namespace: infisical
+spec:
+  interval: 1h
+  releaseName: infisical-gateway
+  chart:
+    spec:
+      chart: infisical-gateway
+      version: "1.6.1"
+      sourceRef:
+        kind: HelmRepository
+        name: infisical
+  values:
+    image:
+      repository: infisical/cli
+      tag: "0.44.6"
+    gateway:
+      name: homelab-eso-reviewer
+      domain: http://infisical.infisical.svc.cluster.local:8080
+      listenAddress: infisical-gateway.infisical.svc.cluster.local:8443
+      enrollment:
+        method: token
+        token:
+          existingSecretRef: infisical-gateway-enrollment
+    persistence:
+      existingClaim: infisical-gateway-data
+    serviceAccount:
+      createAsAuthDelegator: false
+    securityContext:
+      runAsNonRoot: true
+      runAsUser: 1000
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop: [ALL]
+    podSecurityContext:
+      runAsNonRoot: true
+      fsGroup: 1000
+      seccompProfile:
+        type: RuntimeDefault
