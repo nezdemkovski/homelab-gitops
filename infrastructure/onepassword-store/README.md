@@ -36,6 +36,8 @@ stay in 1Password. This lets Infisical start before ESO syncs application
 secrets. ESO authenticates to Infisical with the Kubernetes ServiceAccount
 token and does not read per-folder authentication tokens from 1Password.
 After a change, check a fresh ExternalSecret sync and the affected workload.
+Keep migrated application values in Infisical. Before removing a 1Password
+copy, compare the values and check that no live consumer reads that field.
 
 ## Vault layout
 
@@ -68,9 +70,10 @@ session is open. Commands use `kubectl --context admin@homelab` and the global
 
 `amela` includes backend, frontend, PostgreSQL and registry fields. `auth`
 includes PostgreSQL and Redis. `nezdemos` includes API, WHOOP and database reader
-credentials. `grafana` owns the MCP token; database reader credentials belong to
-the database's service. `cloudflared` owns tunnel credentials and `flux` owns
-notification credentials. `onepassword` owns the ESO service-account credentials.
+credentials. Grafana MCP tokens live under `/grafana` in Infisical. Database
+reader credentials belong to the database's service. `cloudflared` owns tunnel
+credentials and `flux` owns notification credentials. `onepassword` owns the
+ESO service-account credentials.
 Recovery attachments remain in the separate `kubernetes` and `talos` items.
 
 FNPC, Nezdemos and NocoDB are not deployed in the current cluster. Their saved
