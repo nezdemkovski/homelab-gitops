@@ -48,14 +48,12 @@ copy, compare the values and check that no live consumer reads that field.
 
 ## Vault layout
 
-The `Homelab` vault holds five Secure Notes for bootstrapping and recovering
-Infisical.
+These Secure Notes in `Homelab` support Infisical bootstrap and recovery.
 
 | Note | Purpose |
 | --- | --- |
 | `infisical` | Server credentials, PostgreSQL and Redis access, SMTP and the license |
 | `synology-rustfs` | Access to the off-node PostgreSQL backups for recovery |
-| `onepassword` | Credentials for accessing the bootstrap vault |
 | `kubernetes` | Kubernetes access and the kubeconfig recovery attachment |
 | `talos` | Talos access and the talosconfig recovery attachment |
 
