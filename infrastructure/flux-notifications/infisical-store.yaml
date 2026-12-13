@@ -15,6 +15,6 @@ spec:
       secretsScope:
         projectSlug: homelab
         environmentSlug: prod
-        secretsPath: /flux
+        secretsPath: /shared
         recursive: false
         expandSecretReferences: false

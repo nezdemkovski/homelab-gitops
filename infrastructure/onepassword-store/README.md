@@ -38,19 +38,19 @@ Infisical Service. Cloudflared and Flux notifications can obtain their
 credentials after Infisical starts. Use cluster access or a local port-forward
 to administer Infisical during recovery while the tunnel is down.
 
-The [shared stores](../infisical-shared-stores) expose the `/synology-rustfs`,
-`/ghcr` and `/resend` production folders to the namespaces that use them. The
+The [shared stores](../infisical-shared-stores) connect the namespaces that
+need RustFS, GHCR or Resend credentials to their production folders. The
 Infisical database backup keeps a separate dependency on the 1Password copy
 of the RustFS credentials so it can be restored before Infisical is available.
 After a change, check a fresh ExternalSecret sync and the affected workload.
 Keep migrated application values in Infisical. Before removing a 1Password
 copy, compare the values and check that no live consumer reads that field.
 
-Runtime API keys and tokens live in `homelab/prod:/tokens`. ExternalSecrets
-reference specific keys with absolute paths such as
-`/tokens/GRAFANA_SERVICE_ACCOUNT_TOKEN`. The ESO role grants read access to
-the listed token names. Database and storage credentials stay in their
-existing folders.
+Consolidated runtime credentials, including the GHCR username and token,
+live in `homelab/prod:/shared`. ExternalSecrets reference individual keys
+with absolute paths such as `/shared/GRAFANA_SERVICE_ACCOUNT_TOKEN`. The ESO
+role lists the keys it can read in `/shared`. Database and storage credentials
+stay in their existing folders.
 
 ## Vault layout
 
