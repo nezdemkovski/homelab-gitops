@@ -5,6 +5,8 @@ metadata:
   name: playdamnit
   namespace: flux-system
 spec:
+  dependsOn:
+    - name: infisical-gateway
   interval: 10m0s
   path: ./apps/playdamnit
   prune: true

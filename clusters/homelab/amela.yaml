@@ -5,6 +5,8 @@ metadata:
   name: amela
   namespace: flux-system
 spec:
+  dependsOn:
+    - name: infisical-gateway
   interval: 10m0s
   path: ./apps/amela
   prune: true

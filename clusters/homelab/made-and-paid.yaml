@@ -6,6 +6,7 @@ metadata:
   namespace: flux-system
 spec:
   dependsOn:
+  - name: infisical-gateway
   - name: cloudnative-pg
   - name: onepassword-store
   - name: network-policies

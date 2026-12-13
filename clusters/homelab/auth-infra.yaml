@@ -5,6 +5,8 @@ metadata:
   name: auth-infra
   namespace: flux-system
 spec:
+  dependsOn:
+    - name: infisical-gateway
   interval: 10m0s
   path: ./apps/auth/infra
   prune: true

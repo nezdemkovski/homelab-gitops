@@ -28,3 +28,10 @@ images:
   - name: amazon/aws-cli
     newTag: "2.34.0"
     digest: sha256:97cc5f847898f54432492c128408c62e0df2153d9ad36573be8e5a03826123b0
+secretGenerator:
+  - name: infisical-eso-identity
+    namespace: postal
+    literals:
+      - identityId=34e88f4b-29ae-4bfe-970c-3b3e017c44f0
+    options:
+      disableNameSuffixHash: true

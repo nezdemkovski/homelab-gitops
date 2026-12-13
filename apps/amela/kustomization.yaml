@@ -13,3 +13,10 @@ resources:
   - oci-repository-application.yaml
   - helm-release-backend.yaml
   - helm-release-application.yaml
+secretGenerator:
+  - name: infisical-eso-identity
+    namespace: amela
+    literals:
+      - identityId=34e88f4b-29ae-4bfe-970c-3b3e017c44f0
+    options:
+      disableNameSuffixHash: true

@@ -5,6 +5,8 @@ metadata:
   name: plausible
   namespace: flux-system
 spec:
+  dependsOn:
+    - name: infisical-gateway
   interval: 10m0s
   path: ./apps/plausible/release
   prune: true

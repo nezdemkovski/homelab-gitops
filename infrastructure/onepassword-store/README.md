@@ -5,40 +5,36 @@ cluster-wide `onepassword` store. The bootstrap Secrets named
 `op-credentials` and `onepassword-connect-token` are intentionally not stored
 in Git and must remain in the `external-secrets` namespace.
 
-Application SecretStores read from `homelab/prod:/<service>` in Infisical.
-Each store uses a folder-scoped, read-only token supplied through 1Password.
-Store the token under `INFISICAL_ESO_TOKEN` in the service's note.
-Playdamnit's token uses `infisical/PLAYDAMNIT_ESO_TOKEN`, which keeps its
-existing note and attachment intact. Infisical startup credentials, shared
-credentials and off-node backups remain independent of Infisical.
-
 ## Infisical Kubernetes Auth
 
-The application SecretStores currently use the folder-scoped tokens described
-above. When the Homelab license is active, check the organization's entitlements
-for custom roles, folder permissions and Gateway before changing the stores.
-Scope machine identities to read the required folders in `homelab/prod`.
-The built-in project Viewer role would grant the identity access across the
-project, so keep the existing folder-scoped tokens until the intended permissions
-can be verified.
+Each application SecretStore reads its own folder under `homelab/prod`. ESO
+logs in as the Infisical machine identity `homelab-eso` using the short-lived JWT
+that Kubernetes projects into the `external-secrets/external-secrets` pod.
+Kustomize generates the Secret required by the ESO schema from the public
+identity ID. The actual JWT is rotated by Kubernetes.
 
-ESO runs as `system:serviceaccount:external-secrets:external-secrets`. With
-Kubernetes Auth, ESO uses the short-lived ServiceAccount JWT projected and
-rotated by Kubernetes. Record the SecretStore identity references, Kubernetes
-RBAC and network policy in Git for Flux to apply. Record the identity's name,
-allowed ServiceAccount and folder permissions here when configured. Infisical
-stores the identity and its permissions in its PostgreSQL database.
+The identity uses the `eso-folder-reader` project role, with `describeSecret`
+and `readValue` on the exact `secretsPath` values of the application
+SecretStores in the `prod` environment. To add a service, create its folder and
+add that exact path to the role. The identity has the organization role
+`no-access`. Its Kubernetes Auth allowlist is the ESO namespace and
+ServiceAccount above, with audience `https://10.77.77.44:6443` and 900-second
+Infisical access tokens. Infisical stores the identity, role and Gateway
+registration in PostgreSQL.
 
-In Infisical `v0.167.23`, direct TokenReview against the private Kubernetes API
-requires the instance-wide `ALLOW_INTERNAL_IP_CONNECTIONS` setting and cluster
-permission for the reviewer to create `tokenreviews`. Before using direct
-TokenReview, check whether the license supports validation through an Infisical
-Gateway with a dedicated reviewer. Keep the 1Password-backed Infisical startup
-Secrets in place so Infisical can start before ESO syncs application secrets.
+The [Gateway manifests](../../apps/infisical-gateway) deploy
+`homelab-eso-reviewer` on an internal ClusterIP. The Gateway's ServiceAccount
+has only the additional Kubernetes permission needed to create TokenReviews.
+Its enrollment uses a single-use token supplied through the
+`infisical-gateway-enrollment` Kubernetes Secret. The Gateway stores its
+enrollment state on `infisical-gateway-data`. If that volume is lost, revoke
+the old enrollment in Infisical and generate a new single-use token for the
+same Gateway before starting the replacement pod.
 
-After enabling Kubernetes Auth, verify a fresh sync for Grafana and a real
-Grafana MCP query before switching the other stores. Retain the existing
-folder-scoped tokens through the cutover so the SecretStores can be rolled back.
+Infisical startup credentials, the license, shared credentials and recovery
+stay in 1Password. This lets Infisical start before ESO syncs application
+secrets. The legacy folder tokens in 1Password are available for rollback.
+After a change, check a fresh ExternalSecret sync and the affected workload.
 
 ## Vault layout
 
