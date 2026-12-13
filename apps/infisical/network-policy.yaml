@@ -80,6 +80,15 @@ spec:
       ports:
         - port: 2525
           protocol: TCP
+    # portal.infisical.com, required to validate the online Homelab license.
+    - to:
+        - ipBlock:
+            cidr: 13.248.249.247/32
+        - ipBlock:
+            cidr: 35.71.190.59/32
+      ports:
+        - port: 443
+          protocol: TCP
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
