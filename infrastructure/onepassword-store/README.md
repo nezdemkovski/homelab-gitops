@@ -46,6 +46,12 @@ After a change, check a fresh ExternalSecret sync and the affected workload.
 Keep migrated application values in Infisical. Before removing a 1Password
 copy, compare the values and check that no live consumer reads that field.
 
+Runtime API keys and tokens live in `homelab/prod:/tokens`. ExternalSecrets
+reference specific keys with absolute paths such as
+`/tokens/GRAFANA_SERVICE_ACCOUNT_TOKEN`. The ESO role grants read access to
+the listed token names. Database and storage credentials stay in their
+existing folders.
+
 ## Vault layout
 
 These Secure Notes in `Homelab` support Infisical bootstrap and recovery.
