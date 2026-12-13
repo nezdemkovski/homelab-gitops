@@ -44,6 +44,11 @@ spec:
         type: ClusterIP
       kubeSecretRef: infisical-secrets
       extraEnv:
+        - name: LICENSE_KEY
+          valueFrom:
+            secretKeyRef:
+              name: infisical-secrets
+              key: LICENSE_KEY
         - name: SITE_URL
           value: https://infisical.nezdemkovski.cloud
         - name: HTTPS_ENABLED
