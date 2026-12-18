@@ -11,7 +11,7 @@ spec:
   interval: 1h0m0s
   releaseName: playdamnit-api
   values:
-    replicaCount: 0
+    replicaCount: 1
     fullnameOverride: playdamnit-api
     image:
       repository: ghcr.io/nezdemkovski/playdamnit-api
