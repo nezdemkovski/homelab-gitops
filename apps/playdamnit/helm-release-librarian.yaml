@@ -15,6 +15,6 @@ spec:
     fullnameOverride: playdamnit-librarian
     image:
       repository: ghcr.io/nezdemkovski/playdamnit-librarian
-      tag: 0.1.84@sha256:899877cdd89c4a6a9033f84618240720b344294790f220f6da180770bf902319
+      tag: 0.1.86@sha256:22b8001c8405444e2a36ebffc6205bd3c9dbd026213a150af08e27d1ee41d775
     imagePullSecrets:
     - name: playdamnit-ghcr
