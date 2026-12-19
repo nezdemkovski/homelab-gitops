@@ -2,7 +2,7 @@ replicaCount: 1
 
 image:
   repository: ghcr.io/paperclipai/paperclip
-  tag: 2026.1117.0@sha256:bdf38d10544dc6c831e16dc027f23ad586353ef3be1a1b2c6979e63b956aceb1
+  tag: 2026.1214.0@sha256:c02c4afdcd7557abb4c710fad5c0a8dd0c2d03fe5780e6444ba08775b93c13fc
   pullPolicy: IfNotPresent
 
 env:
@@ -60,7 +60,7 @@ persistence:
   size: 10Gi
 
 permissions:
-  image: alpine:3.24
+  image: alpine:3.25
   pullPolicy: IfNotPresent
   uid: 1000
   gid: 1000
