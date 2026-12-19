@@ -16,7 +16,7 @@ spec:
   values:
     image:
       repository: infisical/cli
-      tag: "0.46.2"
+      tag: "0.46.3"
     gateway:
       name: homelab-eso-reviewer
       domain: http://infisical.infisical.svc.cluster.local:8080
