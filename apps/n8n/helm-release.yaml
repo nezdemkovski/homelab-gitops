@@ -25,28 +25,22 @@ spec:
   targetNamespace: n8n
   values:
     config:
-      extraEnv:
-      - name: GENERIC_TIMEZONE
-        value: Europe/Prague
-      - name: NODE_ENV
-        value: production
-      - name: N8N_PROXY_HOPS
-        value: "1"
-      - name: N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS
-        value: "true"
-      - name: N8N_SECURE_COOKIE
-        value: "true"
-      - name: N8N_WEBHOOK_URL
-        valueFrom:
+      timezone: Europe/Prague
+    env:
+      shared:
+        GENERIC_TIMEZONE: Europe/Prague
+        NODE_ENV: production
+        N8N_PROXY_HOPS: "1"
+        N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+        N8N_SECURE_COOKIE: "true"
+        N8N_WEBHOOK_URL:
           secretKeyRef:
             key: WEBHOOK_URL
             name: n8n-env
-      - name: N8N_EDITOR_BASE_URL
-        valueFrom:
+        N8N_EDITOR_BASE_URL:
           secretKeyRef:
             key: N8N_EDITOR_BASE_URL
             name: n8n-env
-      timezone: Europe/Prague
     database:
       database: n8n
       host: n8n-postgres-cnpg-rw.n8n.svc.cluster.local
@@ -56,7 +50,6 @@ spec:
       port: 5432
       schema: public
       type: postgresdb
-      useExternal: true
       user: n8n
     image:
       repository: docker.n8n.io/n8nio/n8n
@@ -66,8 +59,6 @@ spec:
     persistence:
       enabled: true
       existingClaim: n8n
-      size: 5Gi
-      storageClassName: local-path
     queueMode:
       enabled: false
     redis:
