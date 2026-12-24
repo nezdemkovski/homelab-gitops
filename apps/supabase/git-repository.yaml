@@ -1,0 +1,12 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: supabase-charts
+  namespace: supabase
+spec:
+  interval: 1h0m0s
+  ref:
+    tag: v0.8.7
+    commit: 4eea34d2e691acbb825da60b7f4bbe9955c5f6a6
+  url: https://github.com/supabase-community/supabase-kubernetes

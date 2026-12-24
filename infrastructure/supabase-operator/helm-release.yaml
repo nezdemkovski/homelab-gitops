@@ -8,11 +8,11 @@ spec:
   timeout: 10m
   chart:
     spec:
-      chart: supabase-operator
-      version: 0.8.6
+      chart: ./charts/supabase-operator
+      reconcileStrategy: Revision
       sourceRef:
-        kind: HelmRepository
-        name: supabase
+        kind: GitRepository
+        name: supabase-charts
         namespace: supabase
   install:
     crds: CreateReplace
@@ -24,11 +24,26 @@ spec:
       name: RetryOnFailure
   driftDetection:
     mode: enabled
+  # Prevent either controller from bootstrapping the imported database during the rollout.
+  postRenderers:
+  - kustomize:
+      patches:
+      - target:
+          kind: CustomResourceDefinition
+          name: projects.core.supabase.io
+        patch: |
+          - op: add
+            path: /spec/versions/0/schema/openAPIV3Schema/properties/spec/properties/bootstrap/default
+            value:
+              enable: false
+          - op: copy
+            from: /spec/versions/0/schema/openAPIV3Schema/properties/spec/properties/bootstrap
+            path: /spec/versions/0/schema/openAPIV3Schema/properties/spec/properties/migrations
   values:
     manager:
       image:
         repository: ghcr.io/supabase-community/supabase-operator
-        tag: v0.8.6
+        tag: v0.8.7
       resources:
         requests:
           cpu: 25m
