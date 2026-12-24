@@ -7,13 +7,12 @@ metadata:
 spec:
   chart:
     spec:
-      chart: plausible-analytics
-      interval: 1h0m0s
-      reconcileStrategy: ChartVersion
+      chart: ./charts/plausible
+      reconcileStrategy: Revision
       sourceRef:
-        kind: HelmRepository
-        name: plausible
-      version: 1.1.0
+        kind: GitRepository
+        name: flux-system
+        namespace: flux-system
   interval: 1h0m0s
   install:
     strategy:
@@ -28,13 +27,11 @@ spec:
       name: RetryOnFailure
       retryInterval: 5m
   values:
-    baseURL: ""
     clickhouse:
       auth:
         existingSecret: plausible-env
         existingSecretKey: CLICKHOUSE_PASSWORD
         username: clickhouse
-      enabled: true
       extraOverrides: |
         <clickhouse>
           <asynchronous_insert_log remove="1" />
@@ -66,19 +63,6 @@ spec:
           cpu: 500m
           memory: 1Gi
       resourcesPreset: none
-    disableRegistration: false
-    extraEnv:
-    - name: BASE_URL
-      valueFrom:
-        secretKeyRef:
-          key: BASE_URL
-          name: plausible-env
-    fullnameOverride: plausible
-    image:
-      repository: ghcr.io/plausible/community-edition
-      tag: v3.2.2
-    ingress:
-      enabled: false
     postgresql:
       auth:
         database: plausible_db
@@ -87,16 +71,34 @@ spec:
           adminPasswordKey: POSTGRES_PASSWORD
           userPasswordKey: POSTGRES_PASSWORD
         username: postgres
-      enabled: true
       fullnameOverride: plausible-postgresql
       primary:
         persistence:
           enabled: true
           size: 5Gi
           storageClass: local-path
-    secret:
-      create: false
-      existingSecret: plausible-env
-    service:
-      port: 80
-      type: ClusterIP
+    plausible-analytics:
+      baseURL: ""
+      disableRegistration: false
+      extraEnv:
+        - name: BASE_URL
+          valueFrom:
+            secretKeyRef:
+              key: BASE_URL
+              name: plausible-env
+      fullnameOverride: plausible
+      image:
+        repository: ghcr.io/plausible/community-edition
+        tag: v3.2.2
+      ingress:
+        enabled: false
+      secret:
+        create: false
+        existingSecret: plausible-env
+      service:
+        port: 80
+        type: ClusterIP
+      clickhouse:
+        enabled: false
+      postgresql:
+        enabled: false

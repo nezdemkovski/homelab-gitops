@@ -1,0 +1,22 @@
+# Keep the existing database images and topology when upgrading Plausible.
+clickhouse:
+  global:
+    security:
+      allowInsecureImages: true
+  image:
+    repository: bitnamilegacy/clickhouse
+  auth:
+    database: plausible_events_db
+  initdbScripts:
+    db-init.sql: |
+      CREATE DATABASE IF NOT EXISTS plausible_events_db
+  shards: 1
+  replicaCount: 1
+  zookeeper:
+    enabled: false
+postgresql:
+  global:
+    security:
+      allowInsecureImages: true
+  image:
+    repository: bitnamilegacy/postgresql
