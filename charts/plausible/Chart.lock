@@ -1,0 +1,12 @@
+dependencies:
+- name: plausible-analytics
+  repository: https://imio.github.io/helm-charts
+  version: 1.1.0
+- name: clickhouse
+  repository: oci://registry-1.docker.io/bitnamicharts
+  version: 7.2.0
+- name: postgresql
+  repository: oci://registry-1.docker.io/bitnamicharts
+  version: 16.7.26
+digest: sha256:1d1f1cee757bbe2faaa260e84523805d6e59b7367d5556a047ce583fe28dd468
+generated: "2026-12-24T04:09:26.345968+01:00"
