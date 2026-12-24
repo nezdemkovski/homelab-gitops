@@ -53,7 +53,7 @@ spec:
       user: n8n
     image:
       repository: docker.n8n.io/n8nio/n8n
-      tag: 3.7.4
+      tag: 3.8.1
     ingress:
       enabled: false
     persistence:
@@ -75,4 +75,4 @@ spec:
       enabled: true
       image:
         repository: n8nio/runners
-        tag: 3.7.4
+        tag: 3.8.1
