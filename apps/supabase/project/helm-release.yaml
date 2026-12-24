@@ -9,11 +9,11 @@ spec:
   timeout: 15m
   chart:
     spec:
-      chart: supabase-project
-      version: 0.8.6
+      chart: ./charts/supabase-project
+      reconcileStrategy: Revision
       sourceRef:
-        kind: HelmRepository
-        name: supabase
+        kind: GitRepository
+        name: supabase-charts
   install:
     disableWait: true
     strategy:
@@ -76,10 +76,11 @@ spec:
               kustomize.toolkit.fluxcd.io/prune: disabled
               helm.sh/resource-policy: keep
   values:
+    extraObjects: []
     fullnameOverride: supabase
     project:
       publicUrl: https://supabase.nezdemkovski.cloud
-      migrations:
+      bootstrap:
         enable: false
         pod:
           spec:
@@ -284,6 +285,7 @@ spec:
       enable: true
       pod:
         spec:
+          volumes: null
           automountServiceAccountToken: false
           securityContext:
             seccompProfile:
@@ -338,6 +340,7 @@ spec:
       enable: true
       pod:
         spec:
+          volumes: null
           automountServiceAccountToken: false
           securityContext:
             seccompProfile:
