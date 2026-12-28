@@ -23,7 +23,7 @@ spec:
               type: RuntimeDefault
           containers:
             - name: export
-              image: ghcr.io/nezdemkovski/doop:0.20.0@sha256:b3dbdb8ca8f3054e11f61b114de36f49b5c2ffc3048f0906f83a6a8984b67980
+              image: ghcr.io/nezdemkovski/doop:0.20.0@sha256:b8d85a990b115eb846a21194f8e909c191ef597ef73d8c936d1532b42c9a719a
               command: ["/bin/sh", "-ec", "exec node --input-type=module - < /backup/backup-actors.mjs"]
               securityContext:
                 allowPrivilegeEscalation: false
