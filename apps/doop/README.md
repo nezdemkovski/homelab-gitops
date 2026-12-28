@@ -78,7 +78,7 @@ Before removing the runtime, stop the app and use the matching upstream
 `flags move-back` operation for every enrolled owner and owner of actor canvases.
 Check that no canvases have `frame_store = 'actor'` before switching back.
 
-Use chart 0.1.4 or newer for recovery. The app, runtime and export job share one image.
+The app, bundled runtime and export job share one image.
 The runtime has one retained 10 GiB local-path claim, `doop-actors-data`.
 Keep the export job image aligned with the chart's Doop version and digest.
 At 03:40 UTC the job exports each actor's frames, components, revisions,
@@ -91,7 +91,7 @@ and assets in isolation, then feed the decompressed `seed` to an empty
 into batches as in upstream `seedActorCanvas`. Verify edits before cutover.
 For a complete checkpoint stop Doop, then the runtime, and snapshot the whole
 claim together with PostgreSQL, assets and key references. See the
-[chart restore guide](https://github.com/nezdemkovski/doop-kubernetes/blob/doop-0.1.4/docs/backup-restore.md).
+[chart restore guide](https://github.com/nezdemkovski/doop-kubernetes/blob/doop-0.1.5/docs/backup-restore.md).
 
 ## Upgrade verification (2026-11-15)
 
