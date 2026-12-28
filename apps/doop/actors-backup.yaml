@@ -1,0 +1,65 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: doop-actors-backup
+  namespace: doop
+spec:
+  schedule: "40 3 * * *"
+  timeZone: Etc/UTC
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      activeDeadlineSeconds: 1800
+      backoffLimit: 4
+      template:
+        spec:
+          automountServiceAccountToken: false
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: export
+              image: ghcr.io/nezdemkovski/doop:0.20.0@sha256:b3dbdb8ca8f3054e11f61b114de36f49b5c2ffc3048f0906f83a6a8984b67980
+              command: ["/bin/sh", "-ec", "exec node --input-type=module - < /backup/backup-actors.mjs"]
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 128Mi
+                limits:
+                  memory: 1Gi
+              env:
+                - name: DATABASE_URL
+                  valueFrom:
+                    secretKeyRef: {name: doop-env, key: DATABASE_URL}
+                - name: DURABLE_ACTORS_API_KEY
+                  valueFrom:
+                    secretKeyRef: {name: doop-env, key: DURABLE_ACTORS_API_KEY}
+                - name: DURABLE_ACTORS_CONTROL_PLANE_URL
+                  value: http://doop-actors:7100
+                - name: DURABLE_ACTORS_PROJECT_ID
+                  value: default
+                - name: ENDPOINT
+                  value: http://10.77.77.190:9000
+                - name: REGION
+                  value: us-east-1
+                - name: ACCESS_KEY_ID
+                  valueFrom:
+                    secretKeyRef: {name: doop-env, key: ACCESS_KEY_ID}
+                - name: SECRET_ACCESS_KEY
+                  valueFrom:
+                    secretKeyRef: {name: doop-env, key: SECRET_ACCESS_KEY}
+              volumeMounts:
+                - {name: backup, mountPath: /backup, readOnly: true}
+          volumes:
+            - name: backup
+              configMap:
+                name: doop-actors-backup

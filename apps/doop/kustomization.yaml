@@ -11,6 +11,12 @@ resources:
   - network-policy.yaml
   - helm-repository.yaml
   - helm-release.yaml
+  - actors-backup.yaml
+configMapGenerator:
+  - name: doop-actors-backup
+    namespace: doop
+    files:
+      - backup-actors.mjs
 secretGenerator:
   - name: infisical-eso-identity
     namespace: doop

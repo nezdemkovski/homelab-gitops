@@ -60,6 +60,9 @@ tunnel:
     - hostname: thataway.nezdemkovski.cloud
       service: http://thataway-api.thataway.svc.cluster.local:80
     - hostname: doop.nezdemkovski.cloud
+      path: ^/v1/socket$
+      service: http://doop-actors.doop.svc.cluster.local:7100
+    - hostname: doop.nezdemkovski.cloud
       service: http://doop.doop.svc.cluster.local:4400
     - hostname: infisical.nezdemkovski.cloud
       service: http://infisical.infisical.svc.cluster.local:8080

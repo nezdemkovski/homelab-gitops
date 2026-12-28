@@ -48,9 +48,9 @@ at `http://10.77.77.190:9000`. The application proxies asset reads; the bucket
 needs no public policy or separate tunnel route. Versioning preserves overwritten
 or deleted objects, but the bucket still shares the NAS failure domain.
 
-Runtime credentials are ExternalSecrets backed by the Homelab vault:
+External Secrets reads runtime credentials from Infisical homelab/prod:
 
-- `doop`: database credentials, signing secret, admin email, registration domain.
+- `doop`: database credentials, signing secret, actor API key, admin email, registration domain.
 - `synology-rustfs`: shared S3 credentials for assets and backups.
 - `auth`: existing Resend SMTP key and verified sender.
 
@@ -63,6 +63,34 @@ agent or configure a model account in Doop to run real design tasks.
 Network policies allow DNS, same-namespace traffic, CNPG operator management,
 Kubernetes API access for database pods, NAS S3, public HTTP/HTTPS and Resend SMTP.
 Only the tunnel may enter the app from another workload namespace.
+
+## Canvas actors
+
+Cloudflared routes exactly `/v1/socket` to `doop-actors:7100` before the Doop
+catch-all. Keep the query string with the single-use grant. The app serves
+`/ws` and all other public paths, and calls the runtime over ClusterIP.
+The app and runtime share `DURABLE_ACTORS_API_KEY` from `doop-env`.
+
+Enrollment is per account. Keep `signupCap: 0` during testing. The
+[canvas-actors flag](https://github.com/doop-design/doop/blob/v0.20.0/scripts/feature-flags.ts)
+affects new canvases and copies. Existing canvases stay in PostgreSQL.
+Before removing the runtime, stop the app and use the matching upstream
+`flags move-back` operation for every enrolled owner and owner of actor canvases.
+Check that no canvases have `frame_store = 'actor'` before switching back.
+
+The runtime has one retained 10 GiB local-path claim, `doop-actors-data`.
+Keep the export job image aligned with the chart's Doop version and digest.
+At 03:40 UTC the job exports each actor's frames, components, revisions,
+tokens and settings to `s3://cnpg-backups/doop-actors/YYYY-MM-DD/` on the NAS.
+It rejects concurrent changes and checks each compressed file by reading it back.
+Exports have no automatic expiration here. Each file contains a logical seed,
+not the runtime journal. To recover content, restore the corresponding database
+and assets in isolation, then feed the decompressed `seed` to an empty
+`CanvasActor` with the recorded ID using the matching runtime. Split large seeds
+into batches as in upstream `seedActorCanvas`. Verify edits before cutover.
+For a complete checkpoint stop Doop, then the runtime, and snapshot the whole
+claim together with PostgreSQL, assets and key references. See the
+[chart restore guide](https://github.com/nezdemkovski/doop-kubernetes/blob/doop-0.1.3/docs/backup-restore.md).
 
 ## Upgrade verification (2026-11-15)
 
