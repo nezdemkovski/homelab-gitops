@@ -123,6 +123,50 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
+  name: doop-actors-tunnel-ingress
+  namespace: doop
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: doop-actors
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: cloudflared
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: cloudflared
+      ports:
+        - protocol: TCP
+          port: 7100
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: doop-actors-tunnel-egress
+  namespace: cloudflared
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: cloudflared
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: doop
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: doop-actors
+      ports:
+        - protocol: TCP
+          port: 7100
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
   name: doop-cnpg-operator-ingress
   namespace: doop
 spec:
