@@ -6,7 +6,7 @@ dependencies:
     version: 1.1.0
     repository: https://imio.github.io/helm-charts
   - name: clickhouse
-    version: 7.2.0
+    version: 9.4.4
     repository: oci://registry-1.docker.io/bitnamicharts
   - name: postgresql
     version: 16.7.27
